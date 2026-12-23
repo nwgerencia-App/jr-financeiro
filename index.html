@@ -1352,8 +1352,6 @@ function diarioChartHtml(items,totalLabel){
   </div>`;
 }
 function renderDiario(c){
-  const dayItems=diarioItemsForDay(diaSel);
-  const totalDia=dayItems.reduce((s,e)=>s+e.valor,0);
   const monthItems=diarioItemsForMonth(diaSel);
   const totalMes=monthItems.reduce((s,e)=>s+e.valor,0);
   const saldo=capitalDoMes(curYear,curMonth)-totalMes;
@@ -1366,7 +1364,6 @@ function renderDiario(c){
   const chartItems=monthItems;
   const chartTotalLabel='total do mês';
   const heroCls='t-amber'+(saldo<0?' neg':'');
-  const diaLabel=(diaSel===todayStr())?'Gastos de hoje':'Gasto em '+diaSel.slice(8,10)+'/'+diaSel.slice(5,7);
   let html=heroHtml({
     cls:heroCls+' diario-hero',
     icon:ICO.wallet,
@@ -1374,7 +1371,7 @@ function renderDiario(c){
     label:'Capital de giro disponível',
     value:(saldo<0?'- ':'')+brl(Math.abs(saldo)),
     stats:[
-      {icon:ICO.receipt,label:diaLabel,val:brl(totalDia),hl:true,click:'openDiaCalendario()',extra:'<span class="h2-hl-cal">📅</span>'},
+      {icon:ICO.receipt,label:'Capital de giro previsto',val:brl(capitalAuto(curYear,curMonth)),hl:true,click:'openCapitalModal()'},
       {icon:ICO.cal,label:'Total no mês',val:brl(totalMes),tone:'amber'},
       {icon:ICO.chart,label:'Média/dia',val:brl(mediaDiaMes),tone:'amber'}
     ]
@@ -1891,7 +1888,7 @@ function openDiarioForm(editId){
   const valorVal=ed?ed.valor:'';
   const catVal=ed?ed.categoria:'';
   const horaVal=ed?ed.hora:new Date().toTimeString().slice(0,5);
-  const dataVal=ed?ed.data:diaSel;
+  const dataVal=ed?ed.data:(diaSel.slice(0,7)===todayStr().slice(0,7)?todayStr():diaSel);
   document.getElementById('modalRoot').innerHTML=`
   <div class="formscreen">
     <header class="top">
