@@ -1373,7 +1373,7 @@ function renderDiario(c){
     label:'Capital de giro disponível',
     value:(saldo<0?'- ':'')+brl(Math.abs(saldo)),
     stats:[
-      {icon:ICO.receipt,label:'Capital de giro previsto',val:brl(capitalAuto(curYear,curMonth)),hl:true,click:'openCapitalModal()'},
+      {icon:ICO.receipt,label:'Capital de giro previsto',val:brl(capitalDoMes(curYear,curMonth)),click:'openCapitalModal()',tone:'amber'},
       {icon:ICO.cal,label:'Capital de Giro Realizado',val:brl(totalMes),tone:'amber'},
       {icon:ICO.chart,label:'Média/dia',val:brl(mediaDiaMes),tone:'amber'}
     ]
