@@ -960,6 +960,8 @@ header.hmain .hrow2 .hbar{flex:1; min-width:0;}
 :root[data-perfil="pj"]:not([data-theme="light"]) .row .ric,:root[data-perfil="pj"]:not([data-theme="light"]) .catx-top .ric,:root[data-perfil="pj"]:not([data-theme="light"]) .gest-btn .gic{background:#26332c;}
 :root[data-perfil="pj"]:not([data-theme="light"]) .formbtns .btn.cancel{background:#26332c; color:#d6efe2;}
 }
+.hero2.diario-hero .h2-panel .h2-st{min-width:0;}
+.hero2.diario-hero .h2-panel .h2-slbl{display:block; width:100%; min-width:0; white-space:normal; overflow:visible; text-overflow:clip; overflow-wrap:break-word; line-height:1.25; min-height:2.5em;}
 </style>
 </head>
 <body>
@@ -1372,7 +1374,7 @@ function renderDiario(c){
     value:(saldo<0?'- ':'')+brl(Math.abs(saldo)),
     stats:[
       {icon:ICO.receipt,label:'Capital de giro previsto',val:brl(capitalAuto(curYear,curMonth)),hl:true,click:'openCapitalModal()'},
-      {icon:ICO.cal,label:'Total no mês',val:brl(totalMes),tone:'amber'},
+      {icon:ICO.cal,label:'Capital de Giro Realizado',val:brl(totalMes),tone:'amber'},
       {icon:ICO.chart,label:'Média/dia',val:brl(mediaDiaMes),tone:'amber'}
     ]
   });
